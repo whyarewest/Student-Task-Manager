@@ -1,0 +1,76 @@
+{% extends 'master.html' %}
+
+{% block content %}
+
+
+<section class="lg:mx-[100px] mx-[20px] my-[10px]">
+    {% for item in tasks %}
+    <div class="relative px-[20px] py-[12px] my-[50px] border-[2px] border-indigo-600 rounded-lg">
+        <a href="">
+            <p class="flex gap-[5px] text-lg text-indigo-600 font-bold lg:py-[15px] py-[15px]">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                    class="bi bi-clipboard-fill mt-[4px]" viewBox="0 0 16 16">
+                    <path fill-rule="evenodd"
+                        d="M10 1.5a.5.5 0 0 0-.5-.5h-3a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h3a.5.5 0 0 0 .5-.5zm-5 0A1.5 1.5 0 0 1 6.5 0h3A1.5 1.5 0 0 1 11 1.5v1A1.5 1.5 0 0 1 9.5 4h-3A1.5 1.5 0 0 1 5 2.5zm-2 0h1v1A2.5 2.5 0 0 0 6.5 5h3A2.5 2.5 0 0 0 12 2.5v-1h1a2 2 0 0 1 2 2V14a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V3.5a2 2 0 0 1 2-2" />
+                </svg>
+                {{item.task_name}}
+            </p>
+        </a>
+        {% if item.task_additional_url %}
+        <a href="{{item.task_additional_url}}" target="_blank"
+            class="absolute right-[180px] top-[20px] flex gap-[4px] text-sm text-indigo-500">
+            Attached URL
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor"
+                class="bi bi-arrow-up-right mt-[5px]" viewBox="0 0 16 16">
+                <path fill-rule="evenodd"
+                    d="M14 2.5a.5.5 0 0 0-.5-.5h-6a.5.5 0 0 0 0 1h4.793L2.146 13.146a.5.5 0 0 0 .708.708L13 3.707V8.5a.5.5 0 0 0 1 0z" />
+            </svg>
+        </a>
+        {% endif %}
+
+        <img src="/media/{{item.image_attached}}" alt="" class="mx-auto">
+
+        <!-- code -->
+        <textarea
+            class="lg:text-md text-sm border-2 border-gray-500 rounded-lg hover:border-blue-500 bg-gray-300 py-3 px-4 my-[15px]"
+            style="width: 100%;" name="code_1" id="code_1" cols="50" rows="10">{{item.task_code}}</textarea>
+
+        {% if item.image_attached %}
+        <a href="/media/{{item.image_attached}}"
+            class="absolute right-[20px] top-[15px] flex gap-[5px] text-sm text-white bg-indigo-400 hover:bg-indigo-500 px-[20px] py-[5px] rounded-lg"
+            download>Download
+            File
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                class="bi bi-file-earmark-arrow-down mt-[1px]" viewBox="0 0 16 16">
+                <path
+                    d="M8.5 6.5a.5.5 0 0 0-1 0v3.793L6.354 9.146a.5.5 0 1 0-.708.708l2 2a.5.5 0 0 0 .708 0l2-2a.5.5 0 0 0-.708-.708L8.5 10.293z" />
+                <path
+                    d="M14 14V4.5L9.5 0H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2M9.5 3A1.5 1.5 0 0 0 11 4.5h2V14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1h5.5z" />
+            </svg>
+        </a>
+        {% endif %}
+        <p class="lg:text-sm text-xs">({{item.reminder_time}})</p>
+        <a href="/task-archieve/{{item.task_name}}/"
+            class="absolute right-[95px] bottom-[10px] flex gap-[5px] text-sm hover:bg-gray-300 px-[10px] py-[5px] rounded-lg">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                class="bi bi-archive mt-[2px]" viewBox="0 0 16 16">
+                <path
+                    d="M0 2a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1v7.5a2.5 2.5 0 0 1-2.5 2.5h-9A2.5 2.5 0 0 1 1 12.5V5a1 1 0 0 1-1-1zm2 3v7.5A1.5 1.5 0 0 0 3.5 14h9a1.5 1.5 0 0 0 1.5-1.5V5zm13-3H1v2h14zM5 7.5a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5" />
+            </svg>
+            Archieve
+        </a>
+        <a href="/task-done/{{item.task_name}}/"
+            class="absolute right-[20px] bottom-[10px] flex gap-[3px] text-sm bg-indigo-500 hover:bg-indigo-600 text-white px-[10px] py-[5px] rounded-lg">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                class="bi bi-check-lg mt-[3px]" viewBox="0 0 16 16">
+                <path
+                    d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425a.247.247 0 0 1 .02-.022" />
+            </svg>
+            Done
+        </a>
+    </div>
+    {% endfor %}
+</section>
+
+
+{% endblock %}
